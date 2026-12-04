@@ -1,5 +1,7 @@
 "use client";
 
+import { playBubbleChime, playSoftAlert } from "@/lib/sound-fx";
+
 export interface DiffChange {
   before: string;
   after: string;
@@ -119,7 +121,10 @@ export function DiffReview({
                     <button
                       type="button"
                       aria-pressed={status === "accepted"}
-                      onClick={() => onDecide(index, "accepted")}
+                      onClick={() => {
+                        playBubbleChime();
+                        onDecide(index, "accepted");
+                      }}
                       className={`min-h-10 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                         status === "accepted"
                           ? "border-emerald-400 bg-emerald-500 text-[#05120d]"
@@ -131,7 +136,10 @@ export function DiffReview({
                     <button
                       type="button"
                       aria-pressed={status === "rejected"}
-                      onClick={() => onDecide(index, "rejected")}
+                      onClick={() => {
+                        playSoftAlert();
+                        onDecide(index, "rejected");
+                      }}
                       className={`min-h-10 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                         status === "rejected"
                           ? "border-rose-400 bg-rose-500 text-white"

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { DashboardCharts } from "@/components/dashboard/DashboardCharts";
 import { computeDurationMinutes, StoredSession } from "@/lib/session-utils";
+import { playBubbleChime } from "@/lib/sound-fx";
 
 const SpotsMap = dynamic(() => import("@/components/dashboard/SpotsMap"), {
   ssr: false,
@@ -72,6 +73,7 @@ export default function DashboardPage() {
       : 0;
 
   function handleExportAllCsv() {
+    playBubbleChime();
     const a = document.createElement("a");
     a.href = "/api/sessions/export";
     a.download = `oceanmind-surfrider-sessions-${new Date().toISOString().slice(0, 10)}.csv`;

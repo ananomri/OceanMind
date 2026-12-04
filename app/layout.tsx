@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DocAgent × OceanMind | Assistant documentaire & suivi littoral",
+  title: "OceanMind × DocAgent | Suivi citoyen des océans & qualité de l'eau",
   description:
-    "DocAgent (architecture multi-agents IA) transforme vos observations terrain en données structurées pour Surfrider Foundation Europe.",
+    "Chaque session compte pour la qualité de l'eau. Assistant documentaire multi-agents et suivi littoral pour Surfrider Foundation Europe.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-dvh flex-col bg-[#0B1020] text-[#E6E9F5]">
+      <body className="relative flex min-h-dvh flex-col bg-[#051322] text-[#E6F2FA]">
+        {/* Atmospheric twilight Atlantic ocean background photo + contrast scrim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div
+            className="h-full w-full bg-cover bg-center bg-no-repeat opacity-55"
+            style={{ backgroundImage: "url('/images/ocean-bg.jpg')" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(5, 19, 34, 0.68) 0%, rgba(5, 19, 34, 0.56) 45%, rgba(4, 14, 26, 0.88) 100%)",
+            }}
+          />
+        </div>
+
         <Navbar />
         <main
           id="main-content"
@@ -39,16 +57,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
-        <footer className="border-t border-slate-800/80 bg-[#0B1020]/90 py-5 text-center text-xs text-[#A6B1D0]">
+        <footer className="border-t border-cyan-500/20 bg-[#051322]/85 py-5 text-center text-xs text-[#A5C4DD] backdrop-blur-md">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <span className="font-semibold text-[#E6E9F5]">DocAgent</span> ×{" "}
-            <span className="font-semibold text-[#22D3EE]">OceanMind</span> —
+            <span className="font-semibold text-[#22D3EE]">OceanMind</span> ×{" "}
+            <span className="font-semibold text-[#E6F2FA]">DocAgent</span> —
             Prototype citoyen pour{" "}
-            <span className="font-semibold text-[#E6E9F5]">
+            <span className="font-semibold text-[#E6F2FA]">
               Surfrider Foundation Europe
             </span>{" "}
             · Équipe{" "}
-            <span className="font-semibold text-[#E6E9F5]">
+            <span className="font-semibold text-[#E6F2FA]">
               couldn&apos;t find a name!
             </span>{" "}
             (Nuit de l&apos;Info 2026)

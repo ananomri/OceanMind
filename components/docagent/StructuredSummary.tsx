@@ -7,6 +7,7 @@ import {
   formatDuration,
   PRODUCT_LABELS,
 } from "@/lib/session-utils";
+import { playBubbleChime } from "@/lib/sound-fx";
 import { SessionIssue } from "@/components/sessions/SessionForm";
 
 interface StructuredSummaryProps {
@@ -49,10 +50,12 @@ export function StructuredSummary({ session, issues }: StructuredSummaryProps) {
     (session.boats_sail ?? 0);
 
   function handleExportMarkdown() {
+    playBubbleChime();
     submitExportForm(session, issues, "md");
   }
 
   function handleExportCsv() {
+    playBubbleChime();
     submitExportForm(session, issues, "csv");
   }
 

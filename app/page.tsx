@@ -125,20 +125,25 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      <section className="ai-surface ai-halo relative overflow-hidden p-6 sm:p-10">
+      <section className="ai-surface ai-halo relative overflow-hidden border-cyan-400/30 p-6 sm:p-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-[#7C5CFF]/30 to-[#22D3EE]/25 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-55"
+          style={{ backgroundImage: "url('/images/ocean-bg.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051322]/90 via-[#071C32]/80 to-[#0A2540]/70"
         />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl space-y-3.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#7C5CFF]/40 bg-[#7C5CFF]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
-              DocAgent × OceanMind · Surfrider Foundation Europe
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#67E8F9]">
+              OceanMind × DocAgent · Surfrider Foundation Europe
             </span>
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#E6E9F5] sm:text-4xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#E6F2FA] sm:text-4xl">
               Chaque session compte pour la qualité de l&apos;eau.
             </h1>
-            <p className="text-sm leading-relaxed text-[#A6B1D0] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#A5C4DD] sm:text-base">
               Consulte les conditions en direct avant de te mettre à l&apos;eau, puis transforme ton récit en 30 secondes grâce à l&apos;assistant multi-agents DocAgent pour défendre une surveillance des eaux côtières toute l&apos;année en Europe.
             </p>
           </div>
@@ -152,7 +157,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-slate-700 bg-[#0B1020]/80 px-6 py-2.5 text-center text-sm font-semibold text-[#E6E9F5] transition-colors hover:border-[#22D3EE]/50 hover:bg-[#1A233D]"
+              className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-cyan-400/30 bg-[#051322]/80 px-6 py-2.5 text-center text-sm font-semibold text-[#E6F2FA] transition-colors hover:border-[#22D3EE]/60 hover:bg-[#0A1F36]"
             >
               Voir le Dashboard Surfrider
             </Link>

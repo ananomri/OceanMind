@@ -15,6 +15,12 @@ import { IssuesPanel } from "@/components/docagent/IssuesPanel";
 import { StructuredSummary } from "@/components/docagent/StructuredSummary";
 import { SessionForm, SessionIssue } from "@/components/sessions/SessionForm";
 import { Session } from "@/lib/schema";
+import {
+  playBubbleChime,
+  playOceanSuccess,
+  playSoftAlert,
+  playSonarPing,
+} from "@/lib/sound-fx";
 import { findSpotInfo } from "@/lib/spots";
 
 const EMPTY_SESSION: Session = {
@@ -116,6 +122,7 @@ function NewSessionContent() {
     setAnalyzeError(null);
     setSavedInfo(null);
     setAgentPhase("analyzing");
+    playSonarPing();
 
     const phaseTimer = window.setTimeout(() => {
       setAgentPhase((curr) => (curr === "analyzing" ? "verifying" : curr));
@@ -140,8 +147,10 @@ function NewSessionContent() {
       setDecisions({});
       setHasAnalyzed(true);
       setAgentPhase("done");
+      playOceanSuccess();
     } catch (err) {
       setAgentPhase("idle");
+      playSoftAlert();
       setAnalyzeError(
         err instanceof Error
           ? err.message
@@ -162,6 +171,7 @@ function NewSessionContent() {
       next[idx] = "accepted";
     });
     setDecisions(next);
+    playBubbleChime();
   }
 
   function handleApplyChatUpdatedText(newText: string) {
@@ -206,7 +216,9 @@ function NewSessionContent() {
         throw new Error(data.error || "Échec de l'enregistrement.");
       }
       setSavedInfo({ id: data.session.id, source: data.source });
+      playOceanSuccess();
     } catch (err) {
+      playSoftAlert();
       setSaveError(
         err instanceof Error
           ? err.message

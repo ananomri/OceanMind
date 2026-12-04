@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Core AI Workspace Dark Palette */
-  --bg-canvas: #0b1020;
-  --bg-surface: #141b2f;
-  --bg-surface-elevated: #1a233d;
-  --bg-glass: rgba(20, 27, 47, 0.78);
-  --border-subtle: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(148, 163, 184, 0.32);
+  /* Deep Ocean Twilight Palette */
+  --bg-canvas: #051322;
+  --bg-surface: #0a1f36;
+  --bg-surface-elevated: #0f2c4a;
+  --bg-glass: rgba(8, 26, 46, 0.78);
+  --border-subtle: rgba(56, 189, 248, 0.2);
+  --border-strong: rgba(34, 211, 238, 0.36);
 
   /* Text */
-  --text-primary: #e6e9f5;
-  --text-secondary: #a6b1d0;
-  --text-muted: #8290b5;
+  --text-primary: #e6f2fa;
+  --text-secondary: #a5c4dd;
+  --text-muted: #7ea3c4;
 
-  /* Brand Accent Gradient */
-  --accent-violet: #7c5cff;
+  /* Bioluminescent Ocean Accent Gradient */
+  --accent-violet: #2dd4bf;
   --accent-cyan: #22d3ee;
 
   /* Semantic Status */
@@ -27,8 +27,8 @@
   --space-card: 1.25rem;
   --radius-card: 1rem;
   --radius-panel: 1.5rem;
-  --shadow-surface: 0 14px 36px -14px rgba(3, 7, 18, 0.7);
-  --shadow-glow: 0 0 0 1px rgba(124, 92, 255, 0.22), 0 18px 44px -16px rgba(34, 211, 238, 0.22);
+  --shadow-surface: 0 16px 40px -16px rgba(2, 10, 20, 0.85);
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.24), 0 18px 44px -16px rgba(20, 184, 166, 0.28);
 
   color-scheme: dark;
 }
@@ -43,10 +43,6 @@
 
 body {
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(60rem 36rem at 12% -6%, rgba(124, 92, 255, 0.18), transparent 60%),
-    radial-gradient(52rem 32rem at 92% 4%, rgba(34, 211, 238, 0.14), transparent 58%);
-  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
 }
@@ -59,20 +55,21 @@ h4,
   font-family: var(--font-display);
 }
 
-/* Glass surface & subtle AI halo */
+/* Frosted ocean glass surface */
 .ai-surface {
   background: var(--bg-glass);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-surface);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 }
 
 .ai-card {
-  background: var(--bg-surface);
+  background: rgba(10, 31, 54, 0.86);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-surface);
+  backdrop-filter: blur(10px);
 }
 
 .ai-halo {
@@ -80,8 +77,8 @@ h4,
 }
 
 .ai-gradient-btn {
-  background-image: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
-  color: #060b16;
+  background-image: linear-gradient(135deg, #2dd4bf, #22d3ee, #38bdf8);
+  color: #031524;
   transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
 }
 
@@ -142,20 +139,20 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background-color: rgba(5, 8, 18, 0.74);
-  backdrop-filter: blur(4px);
+  background-color: rgba(3, 11, 22, 0.78);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Keep Leaflet popup legible inside dark workspace */
+/* Keep Leaflet popup legible inside ocean dark theme */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #141b2f !important;
-  color: #e6e9f5 !important;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0a1f36 !important;
+  color: #e6f2fa !important;
+  border: 1px solid rgba(56, 189, 248, 0.32);
 }
 
 .leaflet-popup-close-button {
-  color: #a6b1d0 !important;
+  color: #a5c4dd !important;
 }

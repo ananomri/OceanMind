@@ -8,6 +8,7 @@ import {
   ProductKey,
   StoredSession,
 } from "@/lib/session-utils";
+import { playBubbleChime } from "@/lib/sound-fx";
 
 interface SessionDetailDialogProps {
   session: StoredSession | null;
@@ -167,13 +168,15 @@ export function SessionDetailDialog({ session, onClose }: SessionDetailDialogPro
             <a
               href={mdExportHref}
               download={`oceanmind-${fileSlug}.md`}
-              className="inline-flex min-h-10 items-center rounded-xl border border-slate-700 bg-[#0B1020] px-3.5 py-1.5 text-xs font-semibold text-[#E6E9F5] hover:border-[#7C5CFF]/60 hover:bg-[#1A233D]"
+              onClick={() => playBubbleChime()}
+              className="inline-flex min-h-10 items-center rounded-xl border border-slate-700 bg-[#0B1020] px-3.5 py-1.5 text-xs font-semibold text-[#E6E9F5] hover:border-[#22D3EE]/60 hover:bg-[#0F2C4A]"
             >
               Exporter Markdown
             </a>
             <a
               href={csvExportHref}
               download={`oceanmind-${fileSlug}.csv`}
+              onClick={() => playBubbleChime()}
               className="ai-gradient-btn inline-flex min-h-10 items-center rounded-xl px-3.5 py-1.5 text-xs font-bold"
             >
               Exporter CSV
